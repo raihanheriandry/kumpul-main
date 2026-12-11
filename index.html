@@ -3,136 +3,518 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="KumpulMain: pilih slot olahraga, atur patungan, dan lihat status booking.">
-  <meta name="theme-color" content="#244337">
+  <meta name="description" content="KumpulMain: cari lapangan olahraga, cek cuaca dan keramaian venue, atur patungan bareng teman, dan cari teman sparing dalam satu aplikasi.">
+  <meta name="theme-color" content="#0E4D3F">
   <title>KumpulMain — Tinggal kumpul, langsung main</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23244337'/%3E%3Crect x='6' y='8' width='20' height='16' rx='2' fill='none' stroke='%23fffdf8' stroke-width='2'/%3E%3Cpath d='M16 8v16M10.5 8v16M21.5 8v16' stroke='%23fffdf8' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E4D3F'/%3E%3Crect x='6' y='8' width='20' height='16' rx='2' fill='none' stroke='%23FFFFFF' stroke-width='2'/%3E%3Cpath d='M16 8v16M10.5 8v16M21.5 8v16' stroke='%23FFFFFF' stroke-width='1.5'/%3E%3Ccircle cx='24' cy='24' r='3.5' fill='%23C8410E'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <header class="top wrap" id="atas">
-    <a href="#atas" class="wordmark" aria-label="KumpulMain, kembali ke atas">
-      <span class="mark">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
-          <path d="M12 5v14M7 5v14M17 5v14" stroke="currentColor" stroke-width="1.4"/>
-        </svg>
-      </span>
-      KumpulMain
-    </a>
-    <nav class="nav" aria-label="Navigasi utama">
-      <a href="#cara-kerja">Cara kerja</a>
-      <a href="#patungan">Patungan</a>
-      <a class="btn" href="#demo">Coba demo <span aria-hidden="true">↗</span></a>
-    </nav>
+  <header class="site-header" id="atas">
+    <div class="wrap header-inner">
+      <a href="#atas" class="wordmark" aria-label="KumpulMain, kembali ke atas">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M12 5v14M7.5 5v14M16.5 5v14" stroke="currentColor" stroke-width="1.4"/>
+          </svg>
+        </span>
+        <span>KumpulMain</span>
+      </a>
+
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="#fitur">Fitur</a>
+        <a href="#cara-kerja">Cara kerja</a>
+        <a href="#cara-bayar">Cara bayar</a>
+        <a class="btn btn-cta nav-cta" href="#demo">Coba simulasi <span aria-hidden="true">→</span></a>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy" data-reveal>
-        <p class="kicker">Booking olahraga bareng teman</p>
-        <h1 id="hero-title">Cari lapangan.<br>Patungan.<br>Tinggal main.</h1>
-        <p class="lead">Cari slot, bagi biaya sewa, dan lihat siapa yang sudah bayar. Semua di satu tempat.</p>
-        <a class="btn" href="#demo">Coba demo <span aria-hidden="true">↗</span></a>
-        <p class="hint">Tanpa login dan tanpa pembayaran sungguhan.</p>
+    <!-- Hero -->
+    <section class="hero-band" aria-labelledby="hero-title">
+      <svg class="court-bg" viewBox="0 0 800 500" fill="none" aria-hidden="true">
+        <g stroke="#2B6356" stroke-width="2.5" opacity="0.65" transform="rotate(14 520 220)">
+          <rect x="340" y="-40" width="440" height="320" rx="6"/>
+          <line x1="560" y1="-40" x2="560" y2="280"/>
+          <line x1="340" y1="120" x2="780" y2="120"/>
+          <line x1="395" y1="-40" x2="395" y2="280"/>
+          <line x1="725" y1="-40" x2="725" y2="280"/>
+          <line x1="340" y1="18" x2="780" y2="18"/>
+          <line x1="340" y1="222" x2="780" y2="222"/>
+        </g>
+      </svg>
+
+      <div class="wrap hero">
+        <div class="hero-copy" data-reveal>
+          <p class="hero-pill">
+            <span class="dot" aria-hidden="true"></span>
+            Mau main kapan? · Badminton &amp; Olahraga Bareng
+          </p>
+          <h1 id="hero-title">Cari lapangan.<br>Patungan.<br>Tinggal main.</h1>
+          <p class="lead">
+            Pilih lokasi, cek kondisi cuaca dan keramaian langsung di detail lapangan, lalu atur patungan bareng teman—semua di satu tempat tanpa drama talangin.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-cta btn-lg" href="#demo">Mulai simulasi booking <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost-light btn-lg" href="#fitur">Lihat keunggulannya</a>
+          </div>
+          <div class="store-badges" aria-label="Unduh aplikasi KumpulMain">
+            <button type="button" class="store-btn" data-store="App Store" aria-label="Download on the App Store">
+              <svg class="store-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3Z"/>
+              </svg>
+              <span class="store-text">
+                <small>Download on the</small>
+                <strong>App Store</strong>
+              </span>
+            </button>
+            <button type="button" class="store-btn" data-store="Google Play" aria-label="Get it on Google Play">
+              <svg class="store-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.609 1.814 13.792 12 3.61 22.186a1.73 1.73 0 0 1-.61-1.325V3.139c0-.523.235-.996.609-1.325Zm10.89 10.893 2.302 2.302-10.937 6.333 8.635-8.635Zm3.199-3.198 2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491ZM5.864 2.658 16.8 8.99l-2.302 2.302-8.634-8.634Z"/>
+              </svg>
+              <span class="store-text">
+                <small>GET IT ON</small>
+                <strong>Google Play</strong>
+              </span>
+            </button>
+          </div>
+          <p class="hero-hint">Bisa jelajah sebagai tamu · Tanpa login &amp; tanpa pembayaran sungguhan.</p>
+        </div>
+
+        <div class="visual" aria-label="Cuplikan aplikasi KumpulMain" data-reveal style="--delay: 90ms">
+          <div class="court-frame">
+            <img
+              class="court"
+              src="assets/court.jpg"
+              alt="Lapangan badminton indoor di KumpulMain"
+              width="1536"
+              height="1024"
+              decoding="async"
+              fetchpriority="high"
+            >
+            <span class="court-tag">Indoor · Kukusan, Beji</span>
+          </div>
+
+          <article class="receipt" aria-label="Status booking dan patungan">
+            <div class="meta">
+              <span class="badge-mint" id="mode">Status patungan</span>
+              <time datetime="16:00">SAB, 16.00 WIB</time>
+            </div>
+            <h2>Arena Marga Indoor</h2>
+            <p class="receipt-sub">Lapangan 2 · Rp35.000 per orang (4 pemain)</p>
+
+            <div class="mini-conditions" aria-label="Kondisi lapangan jam 16.00">
+              <span class="cond-chip cond-safe"><i></i> Cuaca: Indoor, aman</span>
+              <span class="cond-chip cond-med"><i></i> Keramaian: Sedang</span>
+            </div>
+
+            <div class="receipt-status" id="status">
+              <div class="status-row">
+                <strong id="count">1 dari 4 sudah bayar</strong>
+                <span class="pct" id="pct">25%</span>
+              </div>
+              <div class="track" aria-hidden="true"><span id="fill"></span></div>
+              <p id="sub">Menunggu teman bayar lewat link tagihan</p>
+            </div>
+          </article>
+
+          <div class="visual-foot" role="group" aria-label="Kontrol cuplikan status patungan">
+            <button class="pick" type="button" aria-label="Tahap 1: satu dari empat orang sudah bayar" aria-pressed="true"><i aria-hidden="true"></i></button>
+            <button class="pick" type="button" aria-label="Tahap 2: tiga dari empat orang sudah bayar" aria-pressed="false"><i aria-hidden="true"></i></button>
+            <button class="pick" type="button" aria-label="Tahap 3: semua lunas dan booking terkonfirmasi" aria-pressed="false"><i aria-hidden="true"></i></button>
+            <button class="pause" type="button" id="toggle">Jeda</button>
+            <span class="tiny-light">Cuplikan live</span>
+          </div>
+          <span class="a11y" id="announce" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Value Proposition / Features -->
+    <section id="fitur" class="section wrap" aria-labelledby="fitur-title" data-reveal>
+      <div class="section-head">
+        <p class="kicker">Kenapa KumpulMain?</p>
+        <h2 class="section-title" id="fitur-title">Satu aplikasi untuk urusan main bareng tanpa ribet.</h2>
+        <p class="section-desc">
+          Dibuat khusus untuk mahasiswa, pekerja muda, dan komunitas olahraga kasual yang sering pusing cari slot kosong, cek hujan atau jam ramai, sampai nagih patungan di grup chat.
+        </p>
       </div>
 
-      <div class="visual" aria-label="Cuplikan status patungan" data-reveal style="--delay: 90ms">
-        <img
-          class="court"
-          src="assets/court.jpg"
-          alt="Ilustrasi lapangan olahraga untuk booking bareng di KumpulMain"
-          width="1536"
-          height="1024"
-          decoding="async"
-          fetchpriority="high"
-        >
-        <article class="receipt">
-          <div class="meta">
-            <span class="tiny" id="mode">Status patungan</span>
-            <time datetime="16:00">SAB, 16.00</time>
+      <div class="feature-grid">
+        <article class="card feature-card" data-reveal style="--delay: 30ms">
+          <div class="icon-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v2m0 14v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M3 12h2m14 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+              <circle cx="12" cy="12" r="4"/>
+            </svg>
           </div>
-          <h2>GOR Tepi Kampus</h2>
-          <p>Badminton · Rp30.000 per orang</p>
-          <div class="receipt-status" id="status">
-            <strong id="count">1 dari 4 sudah bayar</strong>
-            <div class="track" aria-hidden="true"><span id="fill"></span></div>
-            <p id="sub">Menunggu pembayaran</p>
-          </div>
+          <h3>Cuaca &amp; keramaian satu tempat</h3>
+          <p>Nggak perlu buka menu atau aplikasi terpisah. Info indoor/cuaca dan perkiraan jam ramai (Sepi, Sedang, Ramai) langsung tampil di setiap detail lapangan.</p>
         </article>
-        <div class="visual-foot" role="group" aria-label="Kontrol cuplikan">
-          <button class="pick" type="button" aria-label="Tahap 1: satu orang sudah bayar" aria-pressed="true"><i aria-hidden="true"></i></button>
-          <button class="pick" type="button" aria-label="Tahap 2: tiga orang sudah bayar" aria-pressed="false"><i aria-hidden="true"></i></button>
-          <button class="pick" type="button" aria-label="Tahap 3: booking terkonfirmasi" aria-pressed="false"><i aria-hidden="true"></i></button>
-          <button class="pause" type="button" id="toggle">Jeda</button>
-          <span class="tiny">Cuplikan demo</span>
-        </div>
-        <span class="a11y" id="announce" aria-live="polite"></span>
+
+        <article class="card feature-card" data-reveal style="--delay: 80ms">
+          <div class="icon-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+              <path d="M3 10h18M7 15h4"/>
+            </svg>
+          </div>
+          <h3>Patungan fleksibel &amp; transparan</h3>
+          <p>Pilih bayar sendiri, patungan bagi rata lewat link tagihan, atau talangin dulu lalu tagih teman lewat aplikasi. Progres lunas terlihat jelas oleh semua pemain.</p>
+        </article>
+
+        <article class="card feature-card" data-reveal style="--delay: 130ms">
+          <div class="icon-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3>Cari teman sparing</h3>
+          <p>Kekurangan pemain atau ingin cari lawan tanding yang selevel? Temukan atau buat ajakan sparing sesuai lokasi, jadwal, dan jumlah pemain yang dibutuhkan.</p>
+        </article>
+
+        <article class="card feature-card" data-reveal style="--delay: 180ms">
+          <div class="icon-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </div>
+          <h3>Jelajah dulu sebagai tamu</h3>
+          <p>Cek ketersediaan slot, fasilitas venue, harga per jam, dan jam ramai tanpa wajib daftar di awal. Masuk akun hanya saat kamu siap mengunci booking.</p>
+        </article>
       </div>
     </section>
 
-    <section id="cara-kerja" class="guide wrap" aria-labelledby="guide-title" data-reveal>
-      <p class="kicker">Cara kerja</p>
-      <h2 class="section-title" id="guide-title">Dari pilih jam sampai siap main.</h2>
-      <ol class="steps">
-        <li data-reveal style="--delay: 40ms">
-          <span class="tiny">01</span>
-          <h3>Cari slot kosong</h3>
-          <p>Pilih olahraga, area, dan jam yang cocok buat semua.</p>
-        </li>
-        <li data-reveal style="--delay: 110ms">
-          <span class="tiny">02</span>
-          <h3>Tentukan cara bayar</h3>
-          <p>Bayar sendiri atau bagi biaya sewa dengan teman.</p>
-        </li>
-        <li data-reveal style="--delay: 180ms">
-          <span class="tiny">03</span>
-          <h3>Lihat status booking</h3>
-          <p>Cek siapa yang sudah bayar dan buka e-ticket setelah slot terkonfirmasi.</p>
-        </li>
-      </ol>
+    <!-- How It Works (4-Step Flow matching prototype) -->
+    <section id="cara-kerja" class="section wrap" aria-labelledby="guide-title" data-reveal>
+      <div class="guide-shell">
+        <div class="section-head">
+          <p class="kicker">Cara kerja · 4 langkah ringkas</p>
+          <h2 class="section-title" id="guide-title">Dari pilih lapangan sampai siap main.</h2>
+        </div>
+
+        <ol class="steps">
+          <li data-reveal style="--delay: 40ms">
+            <div class="step-bar"><span class="step-num">01</span><span class="bar active"></span></div>
+            <h3>Pilih lapangan</h3>
+            <p>Tentukan area bermain, bandingkan harga per jam, dan lihat fasilitas seperti parkir, AC, atau sewa raket.</p>
+          </li>
+          <li data-reveal style="--delay: 90ms">
+            <div class="step-bar"><span class="step-num">02</span><span class="bar active"></span></div>
+            <h3>Cek detail &amp; jam</h3>
+            <p>Pilih slot yang tersedia sambil mengecek kondisi cuaca serta perkiraan keramaian per jam di venue.</p>
+          </li>
+          <li data-reveal style="--delay: 140ms">
+            <div class="step-bar"><span class="step-num">03</span><span class="bar active"></span></div>
+            <h3>Tentukan cara bayar</h3>
+            <p>Pilih bayar sendiri, patungan bagi rata, atau talangin dulu sesuai kesepakatan timmu.</p>
+          </li>
+          <li data-reveal style="--delay: 190ms">
+            <div class="step-bar"><span class="step-num">04</span><span class="bar"></span></div>
+            <h3>Bayar &amp; buka e-ticket</h3>
+            <p>Pantau siapa saja yang sudah lunas secara real-time. Setelah terkonfirmasi, e-ticket siap ditunjukkan di lokasi.</p>
+          </li>
+        </ol>
+      </div>
     </section>
 
-    <section id="patungan" class="split wrap" aria-labelledby="split-title" data-reveal>
-      <div>
-        <p class="kicker">Split Bill</p>
-        <h2 class="section-title" id="split-title">Patungan nggak<br>harus satu cara.</h2>
-        <p>Pilih yang cocok buat timmu.</p>
+    <!-- Payment Modes (matching Pilih cara bayar screen) -->
+    <section id="cara-bayar" class="section wrap" aria-labelledby="split-title" data-reveal>
+      <div class="split-shell">
+        <div class="split-intro">
+          <p class="kicker">Siapa yang bayar?</p>
+          <h2 class="section-title" id="split-title">Patungan nggak<br>harus satu cara.</h2>
+          <p class="section-desc">
+            Pilih cara yang paling pas untuk timmu. Nominal per orang dan rincian tagihan dihitung otomatis sebelum kamu bayar.
+          </p>
+          <div class="info-mint">
+            <strong>Transparan sampai lunas</strong>
+            <p>Semua anggota bisa melihat status pembayaran dan batas waktu pelunasan sebelum e-ticket diterbitkan.</p>
+          </div>
+          <a class="btn btn-cta" href="#demo">Coba hitung patungan <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="modes-list" role="list">
+          <article class="mode-card" role="listitem">
+            <span class="mode-radio" aria-hidden="true"></span>
+            <div>
+              <h3>Bayar sendiri</h3>
+              <p>Kamu bayar semuanya. Nggak ada tagihan ke teman—cocok untuk latihan mandiri atau traktir tim.</p>
+            </div>
+          </article>
+
+          <article class="mode-card mode-card-featured" role="listitem">
+            <span class="mode-radio checked" aria-hidden="true"></span>
+            <div>
+              <div class="mode-title-row">
+                <h3>Patungan</h3>
+                <span class="badge-mint">Paling populer</span>
+              </div>
+              <p>Biaya dibagi rata otomatis. Tiap orang bayar bagiannya sendiri lewat link tagihan sebelum booking terkonfirmasi.</p>
+            </div>
+          </article>
+
+          <article class="mode-card" role="listitem">
+            <span class="mode-radio" aria-hidden="true"></span>
+            <div>
+              <h3>Talangin dulu</h3>
+              <p>Kamu bayar semuanya sekarang supaya slot langsung aman, lalu tagih teman lewat aplikasi tanpa canggung.</p>
+            </div>
+          </article>
+        </div>
       </div>
-      <dl class="modes">
-        <div>
-          <dt>Patungan di Awal</dt>
-          <dd>Semua bayar bagiannya dulu. Booking terkonfirmasi setelah semua lunas.</dd>
-        </div>
-        <div>
-          <dt>Talangin Dulu</dt>
-          <dd>Satu orang bayar penuh supaya slot terkonfirmasi. Teman bayar bagiannya belakangan.</dd>
-        </div>
-      </dl>
     </section>
 
-    <section id="demo" class="demo wrap" aria-labelledby="demo-title" data-reveal>
-      <div>
-        <p class="kicker">Simulasi booking</p>
-        <h2 class="section-title" id="demo-title">Coba satu booking.</h2>
-        <p class="desc">Coba Patungan di Awal: lihat bedanya slot ditahan dan booking sudah terkonfirmasi.</p>
-      </div>
-      <div class="demo-box">
-        <p class="tiny">GOR Tepi Kampus · Sabtu, 16.00 WIB</p>
-        <strong id="demo-state">Slot 16.00 tersedia</strong>
-        <p role="status" id="demo-note">Badminton · Rp120.000 untuk 4 orang.</p>
-        <div class="demo-actions">
-          <button class="btn" type="button" id="demo-step">Pilih slot</button>
-          <button class="btn outline" type="button" id="demo-reset" hidden>Ulangi</button>
+    <!-- Interactive Booking Simulator (mirroring prototype screens) -->
+    <section id="demo" class="section wrap" aria-labelledby="demo-title" data-reveal>
+      <div class="demo-shell">
+        <div class="demo-intro">
+          <p class="kicker-light">Simulasi interaktif</p>
+          <h2 class="section-title-light" id="demo-title">Coba alur booking KumpulMain sekarang.</h2>
+          <p class="demo-desc">
+            Rasakan langsung cara memilih jam sambil melihat cuaca &amp; keramaian, lalu atur pembagian biaya hingga mendapatkan e-ticket demo.
+          </p>
+          <ul class="demo-highlights">
+            <li><span aria-hidden="true">✓</span> Cek keramaian per jam (Sepi / Sedang / Ramai)</li>
+            <li><span aria-hidden="true">✓</span> Hitung patungan otomatis sesuai jumlah pemain</li>
+            <li><span aria-hidden="true">✓</span> Lihat perbedaan status ditahan vs terkonfirmasi</li>
+          </ul>
+        </div>
+
+        <div class="proto-card" aria-live="polite">
+          <!-- Prototype-style top progress bar -->
+          <div class="proto-progress">
+            <div class="proto-progress-head">
+              <span class="proto-step-label" id="sim-step-label">PEMESANAN · 2 DARI 4</span>
+              <button class="proto-reset-link" type="button" id="sim-reset-top" hidden>Ulangi</button>
+            </div>
+            <div class="proto-bars" aria-hidden="true">
+              <span class="pbar done" data-pbar="1"></span>
+              <span class="pbar done" data-pbar="2"></span>
+              <span class="pbar" data-pbar="3"></span>
+              <span class="pbar" data-pbar="4"></span>
+            </div>
+            <div class="proto-bar-labels">
+              <span>Lapangan</span>
+              <span id="lbl-s2" class="is-active">Detail &amp; jam</span>
+              <span id="lbl-s3">Cara bayar</span>
+              <span id="lbl-s4">Bayar</span>
+            </div>
+          </div>
+
+          <!-- Step A: Detail & Jam -->
+          <div class="sim-panel" id="sim-panel-slot">
+            <div class="venue-summary">
+              <div>
+                <h3>Arena Marga Indoor</h3>
+                <p>Kukusan, Beji · Lapangan 2 · Rp140.000 / jam</p>
+              </div>
+              <span class="badge-mint">Indoor</span>
+            </div>
+
+            <div class="facility-row" aria-label="Fasilitas venue">
+              <span>Parkir</span>
+              <span>Toilet</span>
+              <span>Mushola</span>
+              <span>AC</span>
+              <span>Sewa raket</span>
+            </div>
+
+            <p class="sim-label">Pilih jam · Sab, 5 Des</p>
+            <div class="slot-grid" role="group" aria-label="Pilihan jam tersedia">
+              <button type="button" class="slot-btn" data-slot="15.00" aria-pressed="false">
+                <strong>15.00</strong>
+                <span>Tersedia</span>
+              </button>
+              <button type="button" class="slot-btn is-selected" data-slot="16.00" aria-pressed="true">
+                <strong>16.00</strong>
+                <span>Dipilih</span>
+              </button>
+              <button type="button" class="slot-btn" data-slot="17.00" aria-pressed="false">
+                <strong>17.00</strong>
+                <span>Tersedia</span>
+              </button>
+              <button type="button" class="slot-btn is-full" data-slot="18.00" disabled>
+                <strong>18.00</strong>
+                <span>Penuh</span>
+              </button>
+            </div>
+
+            <div class="condition-box">
+              <p class="condition-title" id="sim-cond-title">Kondisi jam 16.00</p>
+              <div class="condition-cards">
+                <div class="cond-card cond-card-safe">
+                  <span class="cond-kicker"><i class="dot-safe"></i> CUACA</span>
+                  <strong id="sim-weather">Indoor, aman</strong>
+                </div>
+                <div class="cond-card cond-card-med" id="sim-crowd-card">
+                  <span class="cond-kicker"><i class="dot-crowd" id="sim-crowd-dot"></i> KERAMAIAN</span>
+                  <strong id="sim-crowd-text">Sedang · 16.00</strong>
+                </div>
+              </div>
+              <p class="crowd-tip" id="sim-crowd-tip">Jam ramai biasanya 17.00–19.00. Datang 10 menit lebih awal biar dapat parkir.</p>
+            </div>
+
+            <button class="btn btn-cta btn-block" type="button" id="sim-to-pay">
+              Lanjut dengan jam 16.00
+            </button>
+          </div>
+
+          <!-- Step B: Pilih Cara Bayar -->
+          <div class="sim-panel" id="sim-panel-pay" hidden>
+            <div class="selected-banner">
+              <div>
+                <strong>Arena Marga Indoor</strong>
+                <p id="sim-selected-info">Lapangan 2 · Sab, 5 Des · 16.00 WIB</p>
+              </div>
+              <button type="button" class="text-cta" id="sim-back-slot">Ubah</button>
+            </div>
+
+            <p class="sim-label">Siapa yang bayar?</p>
+            <div class="pay-options" role="radiogroup" aria-label="Pilih cara bayar">
+              <button type="button" class="pay-opt" role="radio" aria-checked="false" data-pay="sendiri">
+                <span class="opt-dot" aria-hidden="true"></span>
+                <span>
+                  <strong>Bayar sendiri</strong>
+                  <small>Kamu bayar total Rp140.000. Nggak ada tagihan ke teman.</small>
+                </span>
+              </button>
+              <button type="button" class="pay-opt is-selected" role="radio" aria-checked="true" data-pay="patungan">
+                <span class="opt-dot" aria-hidden="true"></span>
+                <span>
+                  <strong>Patungan</strong>
+                  <small>Biaya dibagi rata. Tiap orang bayar bagiannya lewat link tagihan.</small>
+                </span>
+              </button>
+              <button type="button" class="pay-opt" role="radio" aria-checked="false" data-pay="talangin">
+                <span class="opt-dot" aria-hidden="true"></span>
+                <span>
+                  <strong>Talangin dulu</strong>
+                  <small>Kamu bayar penuh sekarang, lalu tagih teman lewat aplikasi.</small>
+                </span>
+              </button>
+            </div>
+
+            <div class="players-row" id="sim-players-wrap">
+              <span class="sim-label">Jumlah pemain</span>
+              <div class="player-chips" role="group" aria-label="Pilih jumlah pemain">
+                <button type="button" class="chip" data-players="2" aria-pressed="false">2 orang</button>
+                <button type="button" class="chip is-selected" data-players="4" aria-pressed="true">4 orang</button>
+                <button type="button" class="chip" data-players="6" aria-pressed="false">6 orang</button>
+                <button type="button" class="chip" data-players="8" aria-pressed="false">8 orang</button>
+              </div>
+            </div>
+
+            <div class="price-summary">
+              <span>Estimasi bayar sekarang</span>
+              <strong id="sim-price-now">Rp35.000 / orang</strong>
+            </div>
+
+            <button class="btn btn-cta btn-block" type="button" id="sim-confirm">
+              Simulasikan bayar bagianmu
+            </button>
+          </div>
+
+          <!-- Step C: Status & E-Ticket -->
+          <div class="sim-panel" id="sim-panel-done" hidden>
+            <div class="ticket-box" id="sim-ticket-box">
+              <span class="badge-mint" id="sim-done-badge">Menunggu pembayaran teman</span>
+              <h3 id="sim-done-title">1 dari 4 sudah bayar</h3>
+              <p id="sim-done-desc">Slot ditahan sementara. Bagikan link tagihan ke teman agar booking segera terkonfirmasi.</p>
+              <div class="track"><span id="sim-done-fill" style="width: 25%"></span></div>
+              <div class="ticket-meta" id="sim-ticket-meta">
+                <span>Arena Marga Indoor · Lapangan 2</span>
+                <strong id="sim-ticket-code">Belum terbit (menunggu lunas)</strong>
+              </div>
+            </div>
+
+            <div class="done-actions">
+              <button class="btn btn-cta btn-block" type="button" id="sim-complete-all">
+                Simulasikan semua teman lunas
+              </button>
+              <button class="btn btn-outline btn-block" type="button" id="sim-restart">
+                Ulangi simulasi
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
+
+    <!-- Download CTA Section -->
+    <section id="download" class="section wrap" aria-labelledby="cta-title" data-reveal>
+      <div class="final-cta">
+        <div class="final-cta-copy">
+          <p class="kicker-light">Download KumpulMain</p>
+          <h2 class="section-title-light" id="cta-title">Siap main bareng tanpa ribet?</h2>
+          <p class="demo-desc">
+            Download KumpulMain di App Store dan Google Play. Cek lapangan kosong, pantau cuaca &amp; keramaian venue, lalu atur patungan bareng teman dalam hitungan detik.
+          </p>
+        </div>
+
+        <div class="download-box">
+          <p class="download-box-label">Tersedia untuk iOS &amp; Android</p>
+          <div class="store-badges" aria-label="Tombol unduh KumpulMain">
+            <button type="button" class="store-btn store-btn-cream" data-store="App Store" aria-label="Download on the App Store">
+              <svg class="store-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3Z"/>
+              </svg>
+              <span class="store-text">
+                <small>Download on the</small>
+                <strong>App Store</strong>
+              </span>
+            </button>
+            <button type="button" class="store-btn store-btn-cream" data-store="Google Play" aria-label="Get it on Google Play">
+              <svg class="store-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.609 1.814 13.792 12 3.61 22.186a1.73 1.73 0 0 1-.61-1.325V3.139c0-.523.235-.996.609-1.325Zm10.89 10.893 2.302 2.302-10.937 6.333 8.635-8.635Zm3.199-3.198 2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491ZM5.864 2.658 16.8 8.99l-2.302 2.302-8.634-8.634Z"/>
+              </svg>
+              <span class="store-text">
+                <small>GET IT ON</small>
+                <strong>Google Play</strong>
+              </span>
+            </button>
+          </div>
+          <p class="download-note">Gratis diunduh · Bisa jelajah lapangan dulu sebagai tamu.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download feedback toast -->
+    <div class="store-toast" id="store-toast" role="status" aria-live="polite" hidden>
+      <div class="store-toast-body">
+        <strong id="store-toast-title">KumpulMain di App Store</strong>
+        <p id="store-toast-desc">Aplikasi sedang tahap peluncuran. Sambil menunggu, kamu bisa langsung coba alur booking di simulasi interaktif.</p>
+      </div>
+      <div class="store-toast-actions">
+        <a class="btn btn-cta btn-sm" href="#demo" id="store-toast-demo">Coba simulasi</a>
+        <button type="button" class="toast-close" id="store-toast-close" aria-label="Tutup notifikasi">✕</button>
+      </div>
+    </div>
   </main>
 
-  <footer class="foot wrap">
-    <strong>KumpulMain</strong>
-    <span>Tinggal kumpul, langsung main.</span>
+  <footer class="site-footer">
+    <div class="wrap foot-inner">
+      <div class="foot-brand">
+        <strong>KumpulMain</strong>
+        <span>Tinggal kumpul, langsung main.</span>
+      </div>
+      <nav class="foot-links" aria-label="Navigasi footer">
+        <a href="#fitur">Fitur</a>
+        <a href="#cara-kerja">Cara kerja</a>
+        <a href="#cara-bayar">Cara bayar</a>
+        <a href="#demo">Simulasi</a>
+        <a href="#download">Download</a>
+      </nav>
+    </div>
   </footer>
 </body>
 </html>
