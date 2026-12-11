@@ -324,7 +324,7 @@ section {
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 1.04;
-  margin: 18px 0 18px;
+  margin: 0 0 18px;
   color: var(--surface);
 }
 
@@ -1618,7 +1618,7 @@ section {
 
   .hero h1 {
     font-size: clamp(34px, 9.5vw, 44px);
-    margin: 14px 0 12px;
+    margin: 0 0 12px;
   }
 
   .lead {
